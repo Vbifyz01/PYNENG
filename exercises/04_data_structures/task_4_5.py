@@ -22,3 +22,7 @@
 
 command1 = "switchport trunk allowed vlan 1,2,3,5,8"
 command2 = "switchport trunk allowed vlan 1,3,8,9"
+v1 = command1.split()[-1].split(",")
+v2 = command2.split()[-1].split(",")
+res = sorted(list(set(v1)&set(v2)))
+print(res)

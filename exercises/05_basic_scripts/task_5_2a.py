@@ -49,3 +49,52 @@ bin_ip = "00001010000000010000000111000011"
 Ограничение: Все задания надо выполнять используя только пройденные темы.
 
 """
+addres = input()
+ip, mask = addres.split('/')
+mask = int(mask)
+
+i1, i2, i3, i4 = ip.split('.')
+
+bi1, bi2, bi3, bi4 = [
+    f"{int(i1):08b}",
+    f"{int(i2):08b}",
+    f"{int(i3):08b}",
+    f"{int(i4):08b}",
+]
+bin_ip = bi1 + bi2 + bi3 + bi4
+bin_net = bin_ip[:mask] + "0" * (32 - mask)
+n1, n2, n3, n4 = [
+    int(bin_net[0:8], 2),
+    int(bin_net[8:16], 2),
+    int(bin_net[16:24], 2),
+    int(bin_net[24:32], 2),
+]
+bn1, bn2, bn3, bn4 = [
+    bin_net[0:8],
+    bin_net[8:16],
+    bin_net[16:24],
+    bin_net[24:32],
+]
+bin_mask = "1" * mask + "0" * (32 - mask)
+m1, m2, m3, m4 = [
+    int(bin_mask[0:8], 2),
+    int(bin_mask[8:16], 2),
+    int(bin_mask[16:24], 2),
+    int(bin_mask[24:32], 2),
+]
+
+bm1, bm2, bm3, bm4 = [
+   f"{int(m1):08b}",
+   f"{int(m2):08b}",
+   f"{int(m3):08b}",
+   f"{int(m4):08b}",
+]
+
+print("\nNetwork:")
+print(n1, ((8 - len(str(n1)) + 2) * " "), n2, ((8 - len(str(n2)) + 2) * " "), n3, ((8 - len(str(n3)) + 2) * " "), n4)
+print(bn1, (" " * 2), bn2, (" " * 2), bn3, (" " * 2), bn4)
+
+print("\nMask:")
+print(f"/{mask}")
+print(m1, ((8 - len(str(m1)) + 2) * " "), m2, ((8 - len(str(m2)) + 2) * " "), m3, ((8 - len(str(m3)) + 2) * " "), m4)
+print(bm1, (" " * 2), bm2, (" " * 2), bm3, (" " * 2), bm4)

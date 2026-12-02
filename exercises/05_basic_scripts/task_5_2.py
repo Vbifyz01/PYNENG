@@ -30,3 +30,39 @@ Out[1]: '11111111111111111111111111110000'
 
 Ограничение: Все задания надо выполнять используя только пройденные темы.
 """
+
+addres = input()
+ip, mask = addres.split('/')
+mask = int(mask)
+
+i1, i2, i3, i4 = ip.split('.')
+
+bi1, bi2, bi3, bi4 = [
+    f"{int(i1):08b}",
+    f"{int(i2):08b}",
+    f"{int(i3):08b}",
+    f"{int(i4):08b}",
+]
+
+bin_mask = "1" * mask + "0" * (32 - mask)
+m1, m2, m3, m4 = [
+    int(bin_mask[0:8], 2),
+    int(bin_mask[8:16], 2),
+    int(bin_mask[16:24], 2),
+    int(bin_mask[24:32], 2),
+]
+
+bm1, bm2, bm3, bm4 = [
+   f"{int(m1):08b}",
+   f"{int(m2):08b}",
+   f"{int(m3):08b}",
+   f"{int(m4):08b}",
+]
+
+print("Network:")
+print(i1, ((8 - len(i1) + 2) * " "), i2, ((8 - len(i2) + 2) * " "), i3, ((8 - len(i3) + 2) * " "), i4, ((8 - len(i4) + 2) * " "))
+print(bi1, (" " * 2), bi2, (" " * 2), bi3, (" " * 2), bi4)
+
+print("\nMask:")
+print(m1, ((8 - len(str(m1)) + 2) * " "), m2, ((8 - len(str(m2)) + 2) * " "), m3, ((8 - len(str(m3)) + 2) * " "), m4)
+print(bm1, (" " * 2), bm2, (" " * 2), bm3, (" " * 2), bm4)

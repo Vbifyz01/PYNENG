@@ -28,3 +28,10 @@ Next-Hop              {}
 Last update           {}
 Outbound Interface    {}
 """
+prefix = ospf_route.split()
+pre = prefix[0]
+ad_mem = prefix[1].replace("[","").replace("]","")
+last = prefix[3].replace(",","")
+nex = prefix[4].replace(",","")
+inf = prefix[5]
+print(template.format(pre,ad_mem,last,nex,inf))

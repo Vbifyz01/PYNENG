@@ -15,3 +15,5 @@
 """
 
 mac = "AAAA:BBBB:CCCC"
+n_mac = mac.replace(":",".")
+print(n_mac)

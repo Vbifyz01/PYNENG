@@ -43,3 +43,6 @@ london_co = {
         "routing": True,
     },
 }
+a = input("Введите имя устройства: ").lower()
+b = input(f"Введите имя параметра {list(london_co[a].keys())}: ").lower()
+print(london_co[a].get(b, "Такого параметра нет"))

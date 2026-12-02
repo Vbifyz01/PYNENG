@@ -16,3 +16,11 @@
 """
 
 mac = "AAAA:BBBB:CCCC"
+nac = mac.replace(":","")
+res = ''
+
+for char in nac:
+    bin_part = bin(int(char,16))[2:].zfill(4)
+    
+    res += bin_part
+print(res)

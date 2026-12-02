@@ -26,3 +26,13 @@
 """
 
 ip = "192.168.3.1"
+oct = ip.split(".")
+dec = ""
+bin = ""
+daw = ""
+for awa in oct :
+    dec += "{:<10}".format(awa)
+    daw = "{:08b}".format(int(awa))
+    bin += "{:<10}".format(daw)
+print(dec)
+print(bin)
