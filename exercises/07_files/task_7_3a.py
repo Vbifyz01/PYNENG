@@ -40,3 +40,14 @@
 Ограничение: Все задания надо выполнять используя только пройденные темы.
 
 """
+result = []
+
+with open("CAM_table.txt") as conf:
+  for line in conf:
+    words = line.split()
+    if words and words[0].isdigit():
+      vlan, mac, _, interface = words
+      result.append([int(vlan), mac, interface])
+
+for vlan, mac, interface in sorted(result):
+  print(f"{vlan:<9}{mac:20}{interface}")

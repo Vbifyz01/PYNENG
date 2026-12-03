@@ -17,3 +17,11 @@
 """
 
 ignore = ["duplex", "alias", "configuration"]
+
+with open("config_sw1.txt", "r") as f, open("test.txt", "w") as dst_file:
+  for line in f:
+    words = line.split()
+    words_intersect = set(words) & set(ignore)
+
+    if not line.startswith("!") and not words_intersect:
+      dst_file.write(line)
