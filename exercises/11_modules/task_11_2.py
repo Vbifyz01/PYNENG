@@ -34,10 +34,10 @@ infiles = [
     "sh_cdp_n_r2.txt",
     "sh_cdp_n_r3.txt",
 ]
-def parse_cdp_neighbors(command_output):
+def create_network_map(filenames):
     
     result = {}
-    for line in command_output.split("\n"):
+    for line in filenames.split("\n"):
         line = line.strip()
         columns = line.split()
         if ">" in line:
@@ -51,4 +51,4 @@ def parse_cdp_neighbors(command_output):
 if __name__ == "__main__":
     for i in infiles:
         with open(i) as f:
-            print(parse_cdp_neighbors(f.read()))
+            print(create_network_map(f.read()))

@@ -15,10 +15,13 @@
 Ограничение: Все задания надо выполнять используя только пройденные темы.
 
 """
+from sys import argv
 
 ignore = ["duplex", "alias", "configuration"]
 
-with open("config_sw1.txt", "r") as f, open("test.txt", "w") as dst_file:
+src_file, dst_file = argv[1], argv[2]
+
+with open(src_file, "r") as f, open(dst_file, "w") as dst_file:
   for line in f:
     words = line.split()
     words_intersect = set(words) & set(ignore)

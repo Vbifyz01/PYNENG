@@ -24,6 +24,6 @@
 config = "switchport trunk allowed vlan 1,3,10,20,30,100"
 # Переменная д.называться result
 # не д.б.лишних пробелов: str.strip, можно использовать срезы
-vlans_str = config.replace("switchport trunk allowed vlan","")
-res = vlans_str.split(",")
-print(res)
+vlans_str = config.replace("switchport trunk allowed vlan ","")
+result = vlans_str.split(",")
+print(result)

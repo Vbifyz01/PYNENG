@@ -17,5 +17,5 @@
 
 nat = "ip nat inside source list ACL interface FastEthernet0/1 overload"
 # неверные аргументы
-n_nat = nat.replace("FastEnternet","GigabitEnternet")
+n_nat = nat.replace("FastEthernet","GigabitEthernet")
 print(n_nat)

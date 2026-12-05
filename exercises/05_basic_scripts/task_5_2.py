@@ -63,6 +63,6 @@ print("Network:")
 print(i1, ((8 - len(i1) + 2) * " "), i2, ((8 - len(i2) + 2) * " "), i3, ((8 - len(i3) + 2) * " "), i4, ((8 - len(i4) + 2) * " "))
 print(bi1, (" " * 2), bi2, (" " * 2), bi3, (" " * 2), bi4)
 
-print("\nMask:")
+print(f"\nMask:\n/{int(mask)}")
 print(m1, ((8 - len(str(m1)) + 2) * " "), m2, ((8 - len(str(m2)) + 2) * " "), m3, ((8 - len(str(m3)) + 2) * " "), m4)
 print(bm1, (" " * 2), bm2, (" " * 2), bm3, (" " * 2), bm4)
