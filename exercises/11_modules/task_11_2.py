@@ -35,20 +35,19 @@ infiles = [
     "sh_cdp_n_r3.txt",
 ]
 def create_network_map(filenames):
-    
     result = {}
-    for line in filenames.split("\n"):
-        line = line.strip()
-        columns = line.split()
-        if ">" in line:
-            hostname = line.split(">")[0]
-        elif len(columns) >= 5 and columns[3].isdigit():
-            r_host, l_int, l_int_num, *other, r_int, r_int_num = columns
-            result[(hostname, l_int + l_int_num)] = (r_host, r_int + r_int_num)
+    for filename in filenames:
+        with open(filename) as f:
+            for line in f:
+                line = line.strip()
+                columns = line.split()
+                if ">" in line or "#" in line:
+                    hostname = line.split(">")[0] if ">" in line else line.split("#")[0]
+                elif len(columns) >= 5 and columns[3].isdigit():
+                    r_host, l_int, l_int_num, *other, r_int, r_int_num = columns
+                    result[(hostname, l_int + l_int_num)] = (r_host, r_int + r_int_num)
     return result
 
 
 if __name__ == "__main__":
-    for i in infiles:
-        with open(i) as f:
-            print(create_network_map(f.read()))
+    print(create_network_map(infiles))
