@@ -43,3 +43,26 @@
 > pip install graphviz
 
 """
+import yaml
+
+def transform_topology(filename):
+    with open(filename) as f:
+        topology = yaml.safe_load(f)
+    
+    connect_dict = {}
+    
+    for l_dev, interfaces in topology.items():
+        for l_intf, neighbors in interfaces.items():
+            for r_dev, r_intf in neighbors.items():
+                local = (l_dev, l_intf)
+                remote = (r_dev, r_intf)
+                
+                if connect_dict.get(remote) != local:
+                    connect_dict[local] = remote
+    return connect_dict
+
+if __name__ == "__main__":
+    from draw_network_graph import draw_topology
+    
+    topology = transform_topology("topology.yaml")
+    draw_topology(topology, "task_17_3b_topology")
