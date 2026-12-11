@@ -25,7 +25,6 @@
 """
 import re
 
-
 def get_ip_from_cfg(config):
     regex = r"ip address (\S+) (\S+)"
     with open(config) as f:

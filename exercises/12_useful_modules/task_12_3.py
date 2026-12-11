@@ -23,7 +23,7 @@ from tabulate import tabulate
 
 def print_ip_table(reach_ip, unreach_ip):
     table = {"Reachable": reach_ip, "Unreachable": unreach_ip}
-    print(tabulate(table, headers="keys", tablefmt='pipe'))
+    print(tabulate(table, headers="keys"))
 
 
 if __name__ == "__main__":
